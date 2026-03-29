@@ -34,7 +34,7 @@ import '../styles/global.css';
         <!-- Error state -->
         <div id="form-error" class="hidden p-6 rounded-xl border border-[#dc2626] bg-[#dc2626]/5 mb-8" role="alert">
           <p class="text-[#dc2626] font-medium mb-1">Something went wrong.</p>
-          <p class="text-sm text-[#dc2626]/80">Please try again or email us directly at <a href="mailto:hello@studio.design" class="underline">hello@studio.design</a>.</p>
+          <p class="text-sm text-[#dc2626]/80">Please try again or email us directly at <a href="mailto:benny@synthwork.app" class="underline">benny@synthwork.app</a>.</p>
         </div>
 
         <form
@@ -161,7 +161,7 @@ import '../styles/global.css';
           </div>
 
           <!-- Submit -->
-          <div class="pt-4">
+          <div class="pt-4 flex justify-center">
             <button
               id="submit-btn"
               type="submit"
@@ -196,8 +196,8 @@ import '../styles/global.css';
               </svg>
             </div>
             <h3 class="text-lg font-semibold text-[#1a1a1a] mb-2">Email</h3>
-            <a href="mailto:hello@studio.design" class="text-[#2563eb] hover:text-[#1a1a1a] transition-colors">
-              hello@studio.design
+            <a href="mailto:benny@synthwork.app" class="text-[#2563eb] hover:text-[#1a1a1a] transition-colors">
+              benny@synthwork.app
             </a>
           </div>
 
@@ -227,6 +227,8 @@ import '../styles/global.css';
   const submitIcon = document.getElementById('submit-icon') as HTMLElement;
   const successBox = document.getElementById('form-success') as HTMLDivElement;
   const errorBox = document.getElementById('form-error') as HTMLDivElement;
+
+  if (!form) throw new Error('Contact form element not found');
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();

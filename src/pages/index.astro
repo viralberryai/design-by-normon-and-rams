@@ -47,7 +47,7 @@ const principles = [
 const icons: Record<string, string> = {
   eye: `<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>`,
   activity: `<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>`,
-  "mouse-pointer": `<path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>`,
+  "mouse-pointer": `<path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><line x1="13" y1="13" x2="21" y2="21"/>`,
   star: `<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>`,
   shield: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`,
   minus: `<line x1="5" y1="12" x2="19" y2="12"/>`
@@ -60,7 +60,7 @@ const icons: Record<string, string> = {
 >
   <Navigation />
   
-  <main>
+  <main id="main-content">
     <!-- Hero Section -->
     <section class="min-h-[85vh] flex items-center justify-center px-6 py-16 sm:py-24" aria-labelledby="hero-heading">
       <div class="max-w-[48rem] mx-auto text-center">
@@ -105,33 +105,35 @@ const icons: Record<string, string> = {
           <p class="text-xs text-[#999999] uppercase tracking-widest mb-6">Our design philosophy is inspired by</p>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12">
             <!-- Don Norman -->
-            <a 
-              href="https://jnd.org" 
-              target="_blank" 
+            <a
+              href="https://jnd.org"
+              target="_blank"
               rel="noopener noreferrer"
-              class="group flex items-center gap-3 text-[#666666] hover:text-[#1a1a1a] transition-colors duration-[150ms]"
+              class="group flex items-center gap-3 text-[#666666] hover:text-[#1a1a1a] transition-colors duration-150"
             >
               <img src="/don-1.webp" alt="Don Norman" class="w-10 h-10 rounded-full object-cover flex-shrink-0" width="40" height="40" />
               <div class="text-left">
                 <p class="text-sm font-medium">Don Norman</p>
                 <p class="text-xs text-[#999999]">The Design of Everyday Things</p>
               </div>
+              <span class="sr-only">(opens in new tab)</span>
             </a>
             
             <span class="hidden sm:block text-[#e5e5e5]">|</span>
             
             <!-- Dieter Rams -->
-            <a 
-              href="https://en.wikipedia.org/wiki/Dieter_Rams#Ten_principles_of_good_design" 
-              target="_blank" 
+            <a
+              href="https://en.wikipedia.org/wiki/Dieter_Rams#Ten_principles_of_good_design"
+              target="_blank"
               rel="noopener noreferrer"
-              class="group flex items-center gap-3 text-[#666666] hover:text-[#1a1a1a] transition-colors duration-[150ms]"
+              class="group flex items-center gap-3 text-[#666666] hover:text-[#1a1a1a] transition-colors duration-150"
             >
               <img src="/d-rams.webp" alt="Dieter Rams" class="w-10 h-10 rounded-full object-cover flex-shrink-0" width="40" height="40" />
               <div class="text-left">
                 <p class="text-sm font-medium">Dieter Rams</p>
                 <p class="text-xs text-[#999999]">10 Principles for Good Design</p>
               </div>
+              <span class="sr-only">(opens in new tab)</span>
             </a>
           </div>
         </div>
@@ -152,7 +154,7 @@ const icons: Record<string, string> = {
         
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {principles.map((principle) => (
-            <div class="p-6 rounded-2xl border border-[#e5e5e5] hover:border-[#2563eb] transition-all duration-[150ms] group">
+            <div class="p-6 rounded-2xl border border-[#e5e5e5] hover:border-[#2563eb] transition-all duration-150 group">
               <div class={`w-10 h-10 rounded-lg flex items-center justify-center mb-4 ${
                 principle.source === 'Norman' 
                   ? 'bg-[#2563eb]/10 text-[#2563eb]' 

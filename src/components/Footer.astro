@@ -27,24 +27,24 @@ const footerLinks = {
       </div>
       
       <!-- Navigation -->
-      <div>
+      <nav aria-label="Footer navigation">
         <p class="text-xs font-medium text-[#999999] uppercase tracking-wider mb-4">Navigate</p>
         <ul class="space-y-3">
           {footerLinks.navigate.map((link) => (
             <li>
               <a 
                 href={link.href} 
-                class="text-sm text-[#666666] hover:text-[#2563eb] transition-colors duration-[150ms]"
+                class="text-sm text-[#666666] hover:text-[#2563eb] transition-colors duration-150"
               >
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
-      </div>
-      
+      </nav>
+
       <!-- Principles -->
-      <div>
+      <nav aria-label="Design principles references">
         <p class="text-xs font-medium text-[#999999] uppercase tracking-wider mb-4">Principles</p>
         <ul class="space-y-3">
           {footerLinks.principles.map((link) => (
@@ -53,7 +53,7 @@ const footerLinks = {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-sm text-[#666666] hover:text-[#2563eb] transition-colors duration-[150ms] inline-flex items-center gap-1"
+                class="text-sm text-[#666666] hover:text-[#2563eb] transition-colors duration-150 inline-flex items-center gap-1"
               >
                 {link.label}
                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -61,11 +61,12 @@ const footerLinks = {
                   <polyline points="15 3 21 3 21 9"></polyline>
                   <line x1="10" y1="14" x2="21" y2="3"></line>
                 </svg>
+                <span class="sr-only">(opens in new tab)</span>
               </a>
             </li>
           ))}
         </ul>
-      </div>
+      </nav>
     </div>
     
     <div class="mt-16 pt-8 border-t border-[#e5e5e5] flex flex-col sm:flex-row justify-between items-center gap-4">

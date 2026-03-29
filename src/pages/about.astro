@@ -5,36 +5,36 @@ import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 
 const principles = [
-  { name: "Visibility", source: "Norman" },
-  { name: "Feedback", source: "Norman" },
-  { name: "Affordance", source: "Norman" },
-  { name: "Mapping", source: "Norman" },
-  { name: "Constraints", source: "Norman" },
-  { name: "Consistency", source: "Norman" },
-  { name: "Innovative", source: "Rams" },
-  { name: "Useful", source: "Rams" },
-  { name: "Aesthetic", source: "Rams" },
-  { name: "Understandable", source: "Rams" },
-  { name: "Unobtrusive", source: "Rams" },
-  { name: "Honest", source: "Rams" },
-  { name: "Long-lasting", source: "Rams" },
-  { name: "Thorough", source: "Rams" },
-  { name: "Environmentally friendly", source: "Rams" },
-  { name: "Less is more", source: "Rams" }
+  { name: "Visibility", source: "Norman", description: "Make possible actions visible so users know what they can do." },
+  { name: "Feedback", source: "Norman", description: "Communicate the results of actions so users know what happened." },
+  { name: "Affordance", source: "Norman", description: "Design elements so their function is clear from their appearance." },
+  { name: "Mapping", source: "Norman", description: "Controls should reflect their effect in a natural, intuitive way." },
+  { name: "Constraints", source: "Norman", description: "Limit actions to prevent errors and guide users toward correct use." },
+  { name: "Consistency", source: "Norman", description: "Use familiar patterns so users don't have to relearn interactions." },
+  { name: "Innovative", source: "Rams", description: "Technological innovation creates new possibilities for design." },
+  { name: "Useful", source: "Rams", description: "Design fulfils a purpose — both primary and secondary functions." },
+  { name: "Aesthetic", source: "Rams", description: "Beauty and utility are not opposites; good design is both." },
+  { name: "Understandable", source: "Rams", description: "The product is self-explanatory — no manual required." },
+  { name: "Unobtrusive", source: "Rams", description: "Design should be a tool, not a statement. Neutral, not decorative." },
+  { name: "Honest", source: "Rams", description: "Don't make a product look more powerful or valuable than it is." },
+  { name: "Long-lasting", source: "Rams", description: "Avoid being fashionable — design that endures never looks outdated." },
+  { name: "Thorough", source: "Rams", description: "Nothing is arbitrary. Every detail is considered and intentional." },
+  { name: "Environmentally friendly", source: "Rams", description: "Design contributes to preserving the environment. No waste." },
+  { name: "Less is more", source: "Rams", description: "Concentrate on the essentials. Less, but better." }
 ];
 ---
 
 <Layout title="About — Studio" description="A design consultancy guided by the timeless principles of Don Norman and Dieter Rams.">
   <Navigation />
   
-  <main>
+  <main id="main-content">
     <!-- Header -->
     <section class="pt-16 sm:pt-24 pb-10 sm:pb-16 px-6" aria-labelledby="about-heading">
-      <div class="max-w-4xl mx-auto">
+      <div class="max-w-4xl mx-auto text-center">
         <h1 id="about-heading" class="text-4xl sm:text-5xl font-semibold tracking-tight text-[#1a1a1a] mb-6">
           About
         </h1>
-        <p class="text-xl text-[#666666] leading-relaxed max-w-3xl">
+        <p class="text-xl text-[#666666] leading-relaxed max-w-3xl mx-auto">
           We are a design consultancy that believes good design is not about trends—it's about principles that have stood the test of time.
         </p>
       </div>
@@ -43,7 +43,7 @@ const principles = [
     <!-- Philosophy -->
     <section class="py-10 sm:py-16 px-6 bg-white" aria-labelledby="philosophy-heading">
       <div class="max-w-4xl mx-auto">
-        <h2 id="philosophy-heading" class="text-3xl font-semibold text-[#1a1a1a] mb-8">Our Philosophy</h2>
+        <h2 id="philosophy-heading" class="text-3xl font-semibold text-[#1a1a1a] mb-8 text-center">Our Philosophy</h2>
         
         <div class="prose prose-lg max-w-none text-[#666666]">
           <p class="mb-6">
@@ -76,11 +76,14 @@ const principles = [
       <div class="max-w-6xl mx-auto">
         <h2 id="principles-heading" class="text-3xl font-semibold text-[#1a1a1a] mb-12 text-center">The Principles That Guide Us</h2>
         
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {principles.map((principle) => (
-            <div class="p-4 rounded-lg border border-[#e5e5e5] text-center hover:border-[#2563eb] transition-colors duration-150">
-              <p class="font-medium text-[#1a1a1a] mb-1">{principle.name}</p>
-              <p class="text-xs text-[#999999]">{principle.source}</p>
+            <div class="p-5 rounded-2xl border border-[#e5e5e5] hover:border-[#2563eb] transition-colors duration-150">
+              <div class="flex items-center justify-between mb-2">
+                <p class="font-semibold text-[#1a1a1a] text-sm">{principle.name}</p>
+                <span class="text-xs text-[#999999] font-medium">{principle.source}</span>
+              </div>
+              <p class="text-xs text-[#666666] leading-relaxed">{principle.description}</p>
             </div>
           ))}
         </div>
@@ -90,24 +93,24 @@ const principles = [
     <!-- Approach -->
     <section class="py-10 sm:py-16 px-6 bg-white" aria-labelledby="approach-heading">
       <div class="max-w-4xl mx-auto">
-        <h2 id="approach-heading" class="text-3xl font-semibold text-[#1a1a1a] mb-8">Our Approach</h2>
-        
+        <h2 id="approach-heading" class="text-3xl font-semibold text-[#1a1a1a] mb-8 text-center">Our Approach</h2>
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
+          <div class="text-center">
             <h3 class="text-lg font-semibold text-[#1a1a1a] mb-3">No Trends</h3>
             <p class="text-[#666666] text-sm leading-relaxed">
               We don't chase what's popular. We chase what works. Trends age; principles endure.
             </p>
           </div>
-          
-          <div>
+
+          <div class="text-center">
             <h3 class="text-lg font-semibold text-[#1a1a1a] mb-3">No Fluff</h3>
             <p class="text-[#666666] text-sm leading-relaxed">
               Every element must earn its place. If it doesn't serve the user or the goal, it goes.
             </p>
           </div>
-          
-          <div>
+
+          <div class="text-center">
             <h3 class="text-lg font-semibold text-[#1a1a1a] mb-3">No Deception</h3>
             <p class="text-[#666666] text-sm leading-relaxed">
               Dark patterns are shortcuts that cost trust. We design honest experiences that respect users.
@@ -120,46 +123,64 @@ const principles = [
     <!-- Reading List -->
     <section class="py-10 sm:py-16 px-6" aria-labelledby="reading-heading">
       <div class="max-w-4xl mx-auto">
-        <h2 id="reading-heading" class="text-3xl font-semibold text-[#1a1a1a] mb-8">Further Reading</h2>
+        <h2 id="reading-heading" class="text-3xl font-semibold text-[#1a1a1a] mb-8 text-center">Further Reading</h2>
         
         <div class="space-y-6">
-          <a 
-            href="https://jnd.org" 
-            target="_blank" 
+          <a
+            href="https://jnd.org"
+            target="_blank"
             rel="noopener noreferrer"
-            class="flex items-start gap-4 p-6 rounded-xl border border-[#e5e5e5] hover:border-[#2563eb] transition-colors duration-150 group"
+            class="flex items-start gap-4 p-6 rounded-2xl border border-[#e5e5e5] hover:border-[#2563eb] transition-colors duration-150 group"
           >
             <img src="/don-1.webp" alt="Don Norman" class="w-12 h-12 rounded-lg object-cover flex-shrink-0" width="48" height="48" />
-            <div>
+            <div class="flex-1">
               <h3 class="text-lg font-semibold text-[#1a1a1a] mb-1 group-hover:text-[#2563eb] transition-colors">jnd.org</h3>
               <p class="text-sm text-[#666666]">Don Norman's personal site with essays on design thinking and ethics.</p>
             </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 mt-1 text-[#999999]" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span class="sr-only">(opens in new tab)</span>
           </a>
-          
-          <a 
+
+          <a
             href="https://en.wikipedia.org/wiki/Dieter_Rams#Ten_principles_of_good_design"
-            target="_blank" 
+            target="_blank"
             rel="noopener noreferrer"
-            class="flex items-start gap-4 p-6 rounded-xl border border-[#e5e5e5] hover:border-[#2563eb] transition-colors duration-150 group"
+            class="flex items-start gap-4 p-6 rounded-2xl border border-[#e5e5e5] hover:border-[#2563eb] transition-colors duration-150 group"
           >
             <img src="/d-rams.webp" alt="Dieter Rams" class="w-12 h-12 rounded-lg object-cover flex-shrink-0" width="48" height="48" />
-            <div>
+            <div class="flex-1">
               <h3 class="text-lg font-semibold text-[#1a1a1a] mb-1 group-hover:text-[#2563eb] transition-colors">Domus Archive</h3>
               <p class="text-sm text-[#666666]">Dieter Rams' original 1993 essay on the 10 principles for good design.</p>
             </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 mt-1 text-[#999999]" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span class="sr-only">(opens in new tab)</span>
           </a>
-          
-          <a 
-            href="https://principles.design/examples/don-norman-s-principles-of-design" 
-            target="_blank" 
+
+          <a
+            href="https://principles.design/examples/don-norman-s-principles-of-design"
+            target="_blank"
             rel="noopener noreferrer"
-            class="flex items-start gap-4 p-6 rounded-xl border border-[#e5e5e5] hover:border-[#2563eb] transition-colors duration-150 group"
+            class="flex items-start gap-4 p-6 rounded-2xl border border-[#e5e5e5] hover:border-[#2563eb] transition-colors duration-150 group"
           >
             <img src="/prindesign.jpg" alt="Principles.design" class="w-12 h-12 rounded-lg object-cover flex-shrink-0" width="48" height="48" />
-            <div>
+            <div class="flex-1">
               <h3 class="text-lg font-semibold text-[#1a1a1a] mb-1 group-hover:text-[#2563eb] transition-colors">Principles.design</h3>
               <p class="text-sm text-[#666666]">A clean breakdown of Norman's six principles with practical examples.</p>
             </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 mt-1 text-[#999999]" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span class="sr-only">(opens in new tab)</span>
           </a>
         </div>
       </div>

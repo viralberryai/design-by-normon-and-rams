@@ -1,26 +1,31 @@
 ---
 export interface Props {
   href?: string;
-  variant?: 'primary' | 'secondary' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'light';
   size?: 'default' | 'small';
   type?: 'button' | 'submit';
+  target?: '_blank' | '_self' | '_parent' | '_top';
+  rel?: string;
   class?: string;
 }
 
-const { 
-  href, 
-  variant = 'primary', 
+const {
+  href,
+  variant = 'primary',
   size = 'default',
   type = 'button',
+  target,
+  rel,
   class: className = ''
 } = Astro.props;
 
-const baseStyles = "inline-flex items-center justify-center font-medium transition-all duration-[150ms] focus:outline-none focus:ring-2 focus:ring-[#2563eb] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+const baseStyles = "inline-flex items-center justify-center font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#2563eb] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
 
 const variantStyles = {
   primary: "bg-[#1a1a1a] text-white hover:bg-[#333333]",
   secondary: "bg-transparent text-[#1a1a1a] border border-[#e5e5e5] hover:border-[#1a1a1a]",
-  ghost: "bg-transparent text-[#2563eb] hover:bg-[#2563eb]/10"
+  ghost: "bg-transparent text-[#2563eb] hover:bg-[#2563eb]/10",
+  light: "bg-white text-[#1a1a1a] border border-white hover:bg-[#f0f0f0] hover:border-[#f0f0f0]"
 };
 
 const sizeStyles = {
@@ -32,7 +37,7 @@ const classes = `${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${c
 ---
 
 {href ? (
-  <a href={href} class={classes}>
+  <a href={href} class={classes} target={target} rel={rel}>
     <slot />
   </a>
 ) : (
