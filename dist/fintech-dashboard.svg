@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Fintech Dashboard Placeholder -->
+  <rect width="800" height="600" fill="#fafafa"/>
+  
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="200" height="600" fill="#1a1a1a"/>
+  <rect x="24" y="40" width="32" height="32" rx="8" fill="#2563eb"/>
+  <rect x="72" y="48" width="80" height="16" rx="4" fill="#ffffff" opacity="0.9"/>
+  
+  <!-- Nav items -->
+  <rect x="24" y="120" width="152" height="12" rx="2" fill="#ffffff" opacity="0.3"/>
+  <rect x="24" y="152" width="120" height="12" rx="2" fill="#ffffff" opacity="0.5"/>
+  <rect x="24" y="184" width="136" height="12" rx="2" fill="#ffffff" opacity="0.3"/>
+  <rect x="24" y="216" width="100" height="12" rx="2" fill="#ffffff" opacity="0.3"/>
+  
+  <!-- Main content area -->
+  <!-- Header -->
+  <rect x="224" y="24" width="552" height="60" rx="8" fill="#ffffff"/>
+  <rect x="248" y="44" width="200" height="20" rx="4" fill="#1a1a1a" opacity="0.8"/>
+  <rect x="680" y="40" width="72" height="28" rx="14" fill="#2563eb"/>
+  
+  <!-- Stats cards -->
+  <rect x="224" y="108" width="168" height="120" rx="12" fill="#ffffff"/>
+  <rect x="248" y="132" width="80" height="12" rx="2" fill="#666666"/>
+  <rect x="248" y="160" width="120" height="32" rx="4" fill="#1a1a1a"/>
+  <rect x="248" y="200" width="60" height="8" rx="2" fill="#059669"/>
+  
+  <rect x="416" y="108" width="168" height="120" rx="12" fill="#ffffff"/>
+  <rect x="440" y="132" width="100" height="12" rx="2" fill="#666666"/>
+  <rect x="440" y="160" width="100" height="32" rx="4" fill="#1a1a1a"/>
+  <rect x="440" y="200" width="60" height="8" rx="2" fill="#dc2626"/>
+  
+  <rect x="608" y="108" width="168" height="120" rx="12" fill="#ffffff"/>
+  <rect x="632" y="132" width="90" height="12" rx="2" fill="#666666"/>
+  <rect x="632" y="160" width="110" height="32" rx="4" fill="#1a1a1a"/>
+  <rect x="632" y="200" width="60" height="8" rx="2" fill="#059669"/>
+  
+  <!-- Chart area -->
+  <rect x="224" y="252" width="360" height="324" rx="12" fill="#ffffff"/>
+  <rect x="248" y="276" width="150" height="20" rx="4" fill="#1a1a1a" opacity="0.8"/>
+  
+  <!-- Chart lines -->
+  <polyline points="260,500 320,460 380,480 440,420 500,440 560,380" 
+            fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="560" cy="380" r="6" fill="#2563eb"/>
+  
+  <!-- Grid lines -->
+  <line x1="260" y1="400" x2="560" y2="400" stroke="#e5e5e5" stroke-width="1"/>
+  <line x1="260" y1="340" x2="560" y2="340" stroke="#e5e5e5" stroke-width="1"/>
+  <line x1="260" y1="280" x2="560" y2="280" stroke="#e5e5e5" stroke-width="1"/>
+  
+  <!-- Recent activity -->
+  <rect x="608" y="252" width="168" height="324" rx="12" fill="#ffffff"/>
+  <rect x="632" y="276" width="120" height="20" rx="4" fill="#1a1a1a" opacity="0.8"/>
+  
+  <!-- Activity items -->
+  <rect x="632" y="320" width="120" height="8" rx="2" fill="#666666"/>
+  <rect x="632" y="336" width="80" height="6" rx="2" fill="#999999"/>
+  
+  <rect x="632" y="370" width="100" height="8" rx="2" fill="#666666"/>
+  <rect x="632" y="386" width="90" height="6" rx="2" fill="#999999"/>
+  
+  <rect x="632" y="420" width="110" height="8" rx="2" fill="#666666"/>
+  <rect x="632" y="436" width="70" height="6" rx="2" fill="#999999"/>
+  
+  <!-- Label -->
+  <text x="400" y="580" font-family="system-ui, sans-serif" font-size="14" fill="#999999" text-anchor="middle">Fintech Dashboard — Project Preview</text>
+</svg>

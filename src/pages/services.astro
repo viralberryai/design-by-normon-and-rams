@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+const services = [
+  {
+    title: "UX Audit",
+    description: "A comprehensive review of your product against Norman's principles. We identify friction points and provide actionable recommendations.",
+    price: "From $2,500",
+    features: ["Heuristic evaluation", "User flow analysis", "Accessibility check", "Prioritized recommendations"]
+  },
+  {
+    title: "Design System",
+    description: "A cohesive system built for consistency and scalability. Every component follows established patterns.",
+    price: "From $5,000",
+    features: ["Component library", "Style guide", "Documentation", "Figma/Sketch files"]
+  },
+  {
+    title: "Web Design",
+    description: "Complete website design focused on clarity, usefulness, and honest communication.",
+    price: "From $8,000",
+    features: ["Custom design", "Responsive layouts", "Content strategy", "Development handoff"]
+  },
+  {
+    title: "Product Design",
+    description: "End-to-end product design from research to high-fidelity prototypes.",
+    price: "Custom",
+    features: ["User research", "Wireframing", "Prototyping", "Testing"]
+  }
+];
+---
+
+<Layout title="Services — Studio" description="UX audits, design systems, web design, and product design guided by timeless principles.">
+  <Navigation />
+  
+  <main>
+    <!-- Header -->
+    <section class="pt-16 sm:pt-24 pb-10 sm:pb-16 px-6" aria-labelledby="services-heading">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 id="services-heading" class="text-4xl sm:text-5xl font-semibold tracking-tight text-[#1a1a1a] mb-6">
+          Services
+        </h1>
+        <p class="text-lg text-[#666666] max-w-2xl mx-auto">
+          Every service is delivered with the same commitment to usefulness, clarity, and honest communication.
+        </p>
+      </div>
+    </section>
+    
+    <!-- Services Grid -->
+    <section class="py-10 sm:py-16 px-6" aria-label="Service offerings">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {services.map((service) => (
+            <article class="p-8 rounded-2xl border border-[#e5e5e5] hover:border-[#2563eb] transition-all duration-150 flex flex-col">
+              <div class="mb-6">
+                <h2 class="text-2xl font-semibold text-[#1a1a1a] mb-3">{service.title}</h2>
+                <p class="text-[#666666] leading-relaxed">{service.description}</p>
+              </div>
+              
+              <ul class="space-y-2 mb-8 flex-grow">
+                {service.features.map((feature) => (
+                  <li class="flex items-center gap-3 text-sm text-[#666666]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              
+              <div class="pt-6 border-t border-[#e5e5e5] flex items-center justify-between">
+                <span class="text-lg font-semibold text-[#1a1a1a]">{service.price}</span>
+                <a 
+                  href="/contact" 
+                  class="inline-flex items-center text-sm font-medium text-[#2563eb] hover:text-[#1a1a1a] transition-colors"
+                >
+                  Get started
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    
+    <!-- Process Section -->
+    <section class="py-12 sm:py-24 px-6 bg-white" aria-labelledby="process-heading">
+      <div class="max-w-4xl mx-auto">
+        <h2 id="process-heading" class="text-3xl font-semibold text-[#1a1a1a] mb-12 text-center">Our Process</h2>
+        
+        <div class="space-y-8 sm:space-y-12">
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-semibold">1</div>
+            <div>
+              <h3 class="text-xl font-semibold text-[#1a1a1a] mb-2">Discover</h3>
+              <p class="text-[#666666]">We learn about your users, business goals, and current pain points. No assumptions.</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-semibold">2</div>
+            <div>
+              <h3 class="text-xl font-semibold text-[#1a1a1a] mb-2">Define</h3>
+              <p class="text-[#666666]">We identify the core problems to solve and establish success metrics.</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-semibold">3</div>
+            <div>
+              <h3 class="text-xl font-semibold text-[#1a1a1a] mb-2">Design</h3>
+              <p class="text-[#666666]">We create solutions filtered through Norman and Rams principles.</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-semibold">4</div>
+            <div>
+              <h3 class="text-xl font-semibold text-[#1a1a1a] mb-2">Deliver</h3>
+              <p class="text-[#666666]">We hand off production-ready designs with clear documentation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</Layout>

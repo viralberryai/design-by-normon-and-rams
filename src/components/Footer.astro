@@ -1,0 +1,76 @@
+---
+const currentYear = new Date().getFullYear();
+
+const footerLinks = {
+  navigate: [
+    { href: "/services", label: "Services" },
+    { href: "/work", label: "Work" },
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" }
+  ],
+  principles: [
+    { href: "https://jnd.org", label: "Don Norman", external: true },
+    { href: "https://en.wikipedia.org/wiki/Dieter_Rams#Ten_principles_of_good_design", label: "Dieter Rams", external: true }
+  ]
+};
+---
+
+<footer class="mt-auto border-t border-[#e5e5e5] bg-[#fafafa]">
+  <div class="max-w-[72rem] mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <!-- Brand -->
+      <div>
+        <p class="text-lg font-semibold text-[#1a1a1a] mb-3">Studio</p>
+        <p class="text-sm text-[#666666] leading-relaxed">
+          Design guided by principles that stand the test of time.
+        </p>
+      </div>
+      
+      <!-- Navigation -->
+      <div>
+        <p class="text-xs font-medium text-[#999999] uppercase tracking-wider mb-4">Navigate</p>
+        <ul class="space-y-3">
+          {footerLinks.navigate.map((link) => (
+            <li>
+              <a 
+                href={link.href} 
+                class="text-sm text-[#666666] hover:text-[#2563eb] transition-colors duration-[150ms]"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      
+      <!-- Principles -->
+      <div>
+        <p class="text-xs font-medium text-[#999999] uppercase tracking-wider mb-4">Principles</p>
+        <ul class="space-y-3">
+          {footerLinks.principles.map((link) => (
+            <li>
+              <a 
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm text-[#666666] hover:text-[#2563eb] transition-colors duration-[150ms] inline-flex items-center gap-1"
+              >
+                {link.label}
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    
+    <div class="mt-16 pt-8 border-t border-[#e5e5e5] flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-sm text-[#666666]">&copy; {currentYear} Studio. All rights reserved.</p>
+      <p class="text-xs text-[#999999]">Built with Astro & Tailwind CSS</p>
+    </div>
+  </div>
+</footer>

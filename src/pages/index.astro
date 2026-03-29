@@ -1,0 +1,195 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import Button from '../components/Button.astro';
+import '../styles/global.css';
+
+const principles = [
+  {
+    title: "Visibility",
+    description: "Make possible actions visible so users don't have to guess what to do next.",
+    icon: "eye",
+    source: "Norman"
+  },
+  {
+    title: "Feedback",
+    description: "Show the result of an action immediately so users know what happened.",
+    icon: "activity",
+    source: "Norman"
+  },
+  {
+    title: "Affordance",
+    description: "Design elements so their use is obvious from their appearance.",
+    icon: "mouse-pointer",
+    source: "Norman"
+  },
+  {
+    title: "Useful",
+    description: "Good design makes a product useful. It fulfills more than just primary functions.",
+    icon: "star",
+    source: "Rams"
+  },
+  {
+    title: "Honest",
+    description: "Good design is honest. It does not manipulate or trick users.",
+    icon: "shield",
+    source: "Rams"
+  },
+  {
+    title: "Less is More",
+    description: "Good design is as little design as possible. Concentrate on the essential.",
+    icon: "minus",
+    source: "Rams"
+  }
+];
+
+const icons: Record<string, string> = {
+  eye: `<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>`,
+  activity: `<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>`,
+  "mouse-pointer": `<path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>`,
+  star: `<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>`,
+  shield: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`,
+  minus: `<line x1="5" y1="12" x2="19" y2="12"/>`
+};
+---
+
+<Layout 
+  title="Studio" 
+  description="Less complexity. More results. Design consultancy guided by the timeless principles of Don Norman and Dieter Rams."
+>
+  <Navigation />
+  
+  <main>
+    <!-- Hero Section -->
+    <section class="min-h-[85vh] flex items-center justify-center px-6 py-16 sm:py-24" aria-labelledby="hero-heading">
+      <div class="max-w-[48rem] mx-auto text-center">
+        <!-- Badge -->
+        <div class="mb-8">
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1a1a1a] text-white text-xs font-medium tracking-wide">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            Design Principles Driven
+          </span>
+        </div>
+        
+        <!-- Headline -->
+        <h1 id="hero-heading" class="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-[#1a1a1a] mb-6 leading-[1.1]">
+          Less complexity.<br />
+          <span class="text-[#2563eb]">More results.</span>
+        </h1>
+        
+        <!-- Subheadline -->
+        <p class="text-lg sm:text-xl text-[#666666] max-w-[40rem] mx-auto mb-10 leading-relaxed">
+          We create digital experiences guided by timeless principles. 
+          No trends. No fluff. Just design that works.
+        </p>
+        
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10 sm:mb-20">
+          <Button href="/contact" variant="primary" class="w-full sm:w-auto justify-center">
+            Start a project
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </Button>
+          <Button href="/work" variant="secondary" class="w-full sm:w-auto justify-center">
+            View our work
+          </Button>
+        </div>
+        
+        <!-- Design Inspirations -->
+        <div class="pt-12 border-t border-[#e5e5e5]">
+          <p class="text-xs text-[#999999] uppercase tracking-widest mb-6">Our design philosophy is inspired by</p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12">
+            <!-- Don Norman -->
+            <a 
+              href="https://jnd.org" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="group flex items-center gap-3 text-[#666666] hover:text-[#1a1a1a] transition-colors duration-[150ms]"
+            >
+              <img src="/don-1.webp" alt="Don Norman" class="w-10 h-10 rounded-full object-cover flex-shrink-0" width="40" height="40" />
+              <div class="text-left">
+                <p class="text-sm font-medium">Don Norman</p>
+                <p class="text-xs text-[#999999]">The Design of Everyday Things</p>
+              </div>
+            </a>
+            
+            <span class="hidden sm:block text-[#e5e5e5]">|</span>
+            
+            <!-- Dieter Rams -->
+            <a 
+              href="https://en.wikipedia.org/wiki/Dieter_Rams#Ten_principles_of_good_design" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="group flex items-center gap-3 text-[#666666] hover:text-[#1a1a1a] transition-colors duration-[150ms]"
+            >
+              <img src="/d-rams.webp" alt="Dieter Rams" class="w-10 h-10 rounded-full object-cover flex-shrink-0" width="40" height="40" />
+              <div class="text-left">
+                <p class="text-sm font-medium">Dieter Rams</p>
+                <p class="text-xs text-[#999999]">10 Principles for Good Design</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Principles Section -->
+    <section class="py-12 sm:py-24 px-6 bg-white" aria-labelledby="principles-heading">
+      <div class="max-w-[72rem] mx-auto">
+        <div class="text-center mb-16">
+          <h2 id="principles-heading" class="text-3xl sm:text-4xl font-semibold text-[#1a1a1a] mb-4 tracking-tight">
+            Principles that guide our work
+          </h2>
+          <p class="text-[#666666] max-w-[32rem] mx-auto">
+            Every decision we make is filtered through these timeless standards.
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {principles.map((principle) => (
+            <div class="p-6 rounded-2xl border border-[#e5e5e5] hover:border-[#2563eb] transition-all duration-[150ms] group">
+              <div class={`w-10 h-10 rounded-lg flex items-center justify-center mb-4 ${
+                principle.source === 'Norman' 
+                  ? 'bg-[#2563eb]/10 text-[#2563eb]' 
+                  : 'bg-[#1a1a1a]/10 text-[#1a1a1a]'
+              }`}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[principle.icon]} />
+              </div>
+              <div class="flex items-center gap-2 mb-2">
+                <h3 class="text-lg font-semibold text-[#1a1a1a]">{principle.title}</h3>
+                <span class="text-xs text-[#999999] font-medium">{principle.source}</span>
+              </div>
+              <p class="text-sm text-[#666666] leading-relaxed">{principle.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-12 sm:py-24 px-6" aria-labelledby="cta-heading">
+      <div class="max-w-[48rem] mx-auto text-center">
+        <h2 id="cta-heading" class="text-3xl sm:text-4xl font-semibold text-[#1a1a1a] mb-4 tracking-tight">
+          Ready to create something useful?
+        </h2>
+        <p class="text-lg text-[#666666] mb-8">
+          Let's discuss how timeless principles can improve your product.
+        </p>
+        <Button href="/contact" variant="primary">
+          Start a conversation
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </Button>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</Layout>

@@ -1,0 +1,134 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+const projects = [
+  {
+    title: "Fintech Dashboard",
+    category: "Product Design",
+    description: "A complete redesign focused on clarity and reducing cognitive load for financial data.",
+    results: ["40% faster task completion", "Reduced support tickets by 60%"],
+    tags: ["UX Audit", "UI Design", "Design System"],
+    image: "/fintech-dashboard.svg"
+  },
+  {
+    title: "E-commerce Platform",
+    category: "Web Design",
+    description: "Honest, straightforward shopping experience with transparent pricing and clear feedback.",
+    results: ["25% increase in conversions", "15% reduction in cart abandonment"],
+    tags: ["Web Design", "UX Research", "Prototyping"],
+    image: "/ecommerce-platform.svg"
+  },
+  {
+    title: "Healthcare App",
+    category: "Mobile Design",
+    description: "Accessible, understandable interface for patients managing chronic conditions.",
+    results: ["WCAG 2.1 AA compliant", "95% user satisfaction score"],
+    tags: ["Accessibility", "Mobile Design", "User Testing"],
+    image: "/healthcare-app.svg"
+  },
+  {
+    title: "SaaS Onboarding",
+    category: "UX Design",
+    description: "Simplified onboarding flow that respects user time and reduces friction.",
+    results: ["50% increase in activation", "30% reduction in time-to-value"],
+    tags: ["User Flows", "Copywriting", "A/B Testing"],
+    image: "/saas-onboarding.svg"
+  }
+];
+---
+
+<Layout title="Work — Studio" description="Selected projects showcasing design guided by timeless principles.">
+  <Navigation />
+  
+  <main>
+    <!-- Header -->
+    <section class="pt-16 sm:pt-24 pb-10 sm:pb-16 px-6" aria-labelledby="work-heading">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 id="work-heading" class="text-4xl sm:text-5xl font-semibold tracking-tight text-[#1a1a1a] mb-6">
+          Selected Work
+        </h1>
+        <p class="text-lg text-[#666666] max-w-2xl mx-auto">
+          Projects where principles translated into measurable results.
+        </p>
+      </div>
+    </section>
+    
+    <!-- Projects -->
+    <section class="py-10 sm:py-16 px-6" aria-label="Project case studies">
+      <div class="max-w-6xl mx-auto">
+        <div class="space-y-10 sm:space-y-16">
+          {projects.map((project, index) => (
+            <article class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+              <!-- Project Image -->
+              <div class={`aspect-[4/3] rounded-2xl overflow-hidden bg-[#f0f0f0] ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
+                <img
+                  src={project.image}
+                  alt={`${project.title} — ${project.category}`}
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                  width="800"
+                  height="600"
+                />
+              </div>
+              
+              <!-- Content -->
+              <div class={index % 2 === 1 ? 'lg:order-1' : ''}>
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="text-xs font-medium text-[#2563eb] uppercase tracking-wider">{project.category}</span>
+                </div>
+                
+                <h2 class="text-2xl sm:text-3xl font-semibold text-[#1a1a1a] mb-4">{project.title}</h2>
+                <p class="text-[#666666] mb-6 leading-relaxed">{project.description}</p>
+                
+                <div class="mb-6">
+                  <p class="text-xs font-medium text-[#999999] uppercase tracking-wider mb-3">Results</p>
+                  <ul class="space-y-2">
+                    {project.results.map((result) => (
+                      <li class="flex items-center gap-3 text-sm text-[#1a1a1a]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        {result}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                
+                <div class="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span class="px-3 py-1 text-xs font-medium text-[#666666] bg-[#f0f0f0] rounded-full">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    
+    <!-- CTA -->
+    <section class="py-12 sm:py-24 px-6 bg-[#1a1a1a]" aria-labelledby="cta-heading">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 id="cta-heading" class="text-3xl sm:text-4xl font-semibold text-white mb-6">Have a project in mind?</h2>
+        <p class="text-lg text-[#999999] mb-8 max-w-xl mx-auto">
+          Let's discuss how timeless principles can improve your product.
+        </p>
+        <a 
+          href="/contact" 
+          class="inline-flex items-center justify-center px-8 py-4 bg-white text-[#1a1a1a] text-sm font-medium rounded-lg hover:bg-[#f0f0f0] transition-colors duration-150"
+        >
+          Start a conversation
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</Layout>

@@ -1,0 +1,269 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+---
+
+<Layout title="Contact — Studio" description="Start a conversation about your project. Let's create something useful together.">
+  <Navigation />
+
+  <main id="main-content">
+    <!-- Header -->
+    <section class="pt-16 sm:pt-24 pb-10 sm:pb-16 px-6" aria-labelledby="contact-heading">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 id="contact-heading" class="text-4xl sm:text-5xl font-semibold tracking-tight text-[#1a1a1a] mb-6">
+          Start a project
+        </h1>
+        <p class="text-lg text-[#666666] max-w-2xl mx-auto">
+          Tell us about your project. We'll respond within 24 hours.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="py-10 sm:py-16 px-6" aria-label="Contact form">
+      <div class="max-w-2xl mx-auto">
+
+        <!-- Success state -->
+        <div id="form-success" class="hidden p-6 rounded-xl border border-[#059669] bg-[#059669]/5 mb-8" role="alert">
+          <p class="text-[#059669] font-medium mb-1">Message sent.</p>
+          <p class="text-sm text-[#059669]/80">We'll respond within 24 hours on business days.</p>
+        </div>
+
+        <!-- Error state -->
+        <div id="form-error" class="hidden p-6 rounded-xl border border-[#dc2626] bg-[#dc2626]/5 mb-8" role="alert">
+          <p class="text-[#dc2626] font-medium mb-1">Something went wrong.</p>
+          <p class="text-sm text-[#dc2626]/80">Please try again or email us directly at <a href="mailto:hello@studio.design" class="underline">hello@studio.design</a>.</p>
+        </div>
+
+        <form
+          id="contact-form"
+          class="space-y-6"
+          novalidate
+        >
+          <p class="text-xs text-[#999999]">
+            Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.
+          </p>
+
+          <!-- Name -->
+          <div>
+            <label for="name" class="block text-sm font-medium text-[#1a1a1a] mb-2">
+              Name <span class="text-[#999999]" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              autocomplete="name"
+              class="w-full px-4 py-3 rounded-lg border border-[#e5e5e5] bg-white text-[#1a1a1a] placeholder-[#999999] focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-colors"
+              placeholder="Your name"
+            />
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="email" class="block text-sm font-medium text-[#1a1a1a] mb-2">
+              Email <span class="text-[#999999]" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              autocomplete="email"
+              class="w-full px-4 py-3 rounded-lg border border-[#e5e5e5] bg-white text-[#1a1a1a] placeholder-[#999999] focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-colors"
+              placeholder="you@company.com"
+            />
+          </div>
+
+          <!-- Company -->
+          <div>
+            <label for="company" class="block text-sm font-medium text-[#1a1a1a] mb-2">
+              Company
+            </label>
+            <input
+              type="text"
+              id="company"
+              name="company"
+              autocomplete="organization"
+              class="w-full px-4 py-3 rounded-lg border border-[#e5e5e5] bg-white text-[#1a1a1a] placeholder-[#999999] focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-colors"
+              placeholder="Your company (optional)"
+            />
+          </div>
+
+          <!-- Project Type -->
+          <div>
+            <label for="project-type" class="block text-sm font-medium text-[#1a1a1a] mb-2">
+              Project type
+            </label>
+            <div class="relative">
+              <select
+                id="project-type"
+                name="project-type"
+                class="w-full px-4 py-3 pr-10 rounded-lg border border-[#e5e5e5] bg-white text-[#1a1a1a] focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-colors appearance-none cursor-pointer"
+              >
+                <option value="">Select a project type</option>
+                <option value="ux-audit">UX Audit</option>
+                <option value="design-system">Design System</option>
+                <option value="web-design">Web Design</option>
+                <option value="product-design">Product Design</option>
+                <option value="other">Other</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#666666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Budget -->
+          <div>
+            <label for="budget" class="block text-sm font-medium text-[#1a1a1a] mb-2">
+              Budget range
+            </label>
+            <div class="relative">
+              <select
+                id="budget"
+                name="budget"
+                class="w-full px-4 py-3 pr-10 rounded-lg border border-[#e5e5e5] bg-white text-[#1a1a1a] focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-colors appearance-none cursor-pointer"
+              >
+                <option value="">Select a budget range</option>
+                <option value="under-5k">Under $5,000</option>
+                <option value="5k-10k">$5,000 – $10,000</option>
+                <option value="10k-25k">$10,000 – $25,000</option>
+                <option value="25k-50k">$25,000 – $50,000</option>
+                <option value="50k+">$50,000+</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#666666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label for="message" class="block text-sm font-medium text-[#1a1a1a] mb-2">
+              Tell us about your project <span class="text-[#999999]" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              class="w-full px-4 py-3 rounded-lg border border-[#e5e5e5] bg-white text-[#1a1a1a] placeholder-[#999999] focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-colors resize-vertical"
+              placeholder="What are you trying to achieve? What challenges are you facing?"
+            ></textarea>
+          </div>
+
+          <!-- Submit -->
+          <div class="pt-4">
+            <button
+              id="submit-btn"
+              type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-[#1a1a1a] text-white text-sm font-medium rounded-lg hover:bg-[#333333] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#2563eb] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <span id="submit-label">Send message</span>
+              <svg id="submit-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+
+          <p class="text-xs text-[#999999]">
+            We respect your privacy. Your information will never be shared.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Alternative Contact -->
+    <section class="py-16 px-6 bg-white" aria-labelledby="alternative-heading">
+      <div class="max-w-4xl mx-auto">
+        <h2 id="alternative-heading" class="text-2xl font-semibold text-[#1a1a1a] mb-8 text-center">Other ways to reach us</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div class="text-center">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-[#f0f0f0] flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-[#1a1a1a] mb-2">Email</h3>
+            <a href="mailto:hello@studio.design" class="text-[#2563eb] hover:text-[#1a1a1a] transition-colors">
+              hello@studio.design
+            </a>
+          </div>
+
+          <div class="text-center">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-[#f0f0f0] flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-[#1a1a1a] mb-2">Response time</h3>
+            <p class="text-[#666666]">Within 24 hours on business days</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const FORMSPREE_ID = 'mlgojend';
+
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+  const submitLabel = document.getElementById('submit-label') as HTMLSpanElement;
+  const submitIcon = document.getElementById('submit-icon') as HTMLElement;
+  const successBox = document.getElementById('form-success') as HTMLDivElement;
+  const errorBox = document.getElementById('form-error') as HTMLDivElement;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Hide previous states
+    successBox.classList.add('hidden');
+    errorBox.classList.add('hidden');
+
+    // Loading state
+    submitBtn.disabled = true;
+    submitLabel.textContent = 'Sending…';
+    submitIcon.classList.add('hidden');
+
+    try {
+      const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+
+      if (response.ok) {
+        form.reset();
+        successBox.classList.remove('hidden');
+        successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        const data = await response.json();
+        console.error('Formspree error:', data);
+        errorBox.classList.remove('hidden');
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    } catch {
+      errorBox.classList.remove('hidden');
+      errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } finally {
+      submitBtn.disabled = false;
+      submitLabel.textContent = 'Send message';
+      submitIcon.classList.remove('hidden');
+    }
+  });
+</script>
